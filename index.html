@@ -27,6 +27,7 @@
   li:hover b, li.on b { color:var(--black); }
   #pick { margin-top:14px; min-height:1.6em; color:var(--gold); font-weight:600; }
   @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important; } }
+  #book { display:block; margin-top:20px; padding:16px; border-radius:8px; background:var(--gold); color:var(--black); text-align:center; font-weight:600; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -44,6 +45,7 @@
     <li><span>Haircut and beard</span><b>20 DT</b></li>
   </ul>
   <p id="pick" aria-live="polite"></p>
+  <a id="book" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
 
   <h2>Opening hours</h2>
   <p>Tuesday to Sunday, 10am to 9pm<br>Closed on Monday</p>
@@ -65,6 +67,16 @@ items.forEach(li => {
   li.onclick = choose;
   li.onkeydown = e => { if (e.key === 'Enter') choose(); };
 });
+// Put the shop's number here: 216 then the 8 digits, no + or spaces
+const phone = '216XXXXXXXX';
+const book = document.getElementById('book');
+const setLink = cut => {
+  book.href = 'https://wa.me/' + phone + '?text=' +
+    encodeURIComponent('Hello Hamdi, I want to book' + (cut ? ': ' + cut : '') + '.');
+};
+setLink();
+items.forEach(li => li.addEventListener('click', () => setLink(li.querySelector('span').textContent)));
+items.forEach(li => li.addEventListener('keydown', e => { if (e.key === 'Enter') setLink(li.querySelector('span').textContent); }));
 </script>
 </body>
 </html>
