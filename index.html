@@ -28,11 +28,17 @@
   #pick { margin-top:14px; min-height:1.6em; color:var(--gold); font-weight:600; }
   @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important; } }
   #book { display:block; margin-top:20px; padding:16px; border-radius:8px; background:var(--gold); color:var(--black); text-align:center; font-weight:600; text-decoration:none; }
+  #gallery { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #gallery img { width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--gold); border-radius:8px; transition:transform .3s; }
+  #gallery img:hover { transform:scale(1.05); }
+  #logo { display:block; width:min(240px,70%); margin:32px auto 0; }
+  h1 { margin-top:24px; text-align:center; }
 </style>
 </head>
 <body>
 <div class="pole"></div>
 <main>
+  <img id="logo" src="logo-hamdi.png" alt="Hamdi Barber Shop logo">
   <h1>Hamdi Fresh Cuts</h1>
   <p>Clean haircuts and sharp beards.</p>
 
@@ -46,6 +52,14 @@
   </ul>
   <p id="pick" aria-live="polite"></p>
   <a id="book" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+
+  <h2>Our work</h2>
+  <div id="gallery">
+    <img src="photo1.jpg" alt="Haircut example 1">
+    <img src="photo2.jpg" alt="Haircut example 2">
+    <img src="photo3.jpg" alt="Haircut example 3">
+    <img src="photo4.jpg" alt="Haircut example 4">
+  </div>
 
   <h2>Opening hours</h2>
   <p>Tuesday to Sunday, 10am to 9pm<br>Closed on Monday</p>
@@ -68,7 +82,7 @@ items.forEach(li => {
   li.onkeydown = e => { if (e.key === 'Enter') choose(); };
 });
 // Put the shop's number here: 216 then the 8 digits, no + or spaces
-const phone = '21626489010';
+const phone = '216XXXXXXXX';
 const book = document.getElementById('book');
 const setLink = cut => {
   book.href = 'https://wa.me/' + phone + '?text=' +
